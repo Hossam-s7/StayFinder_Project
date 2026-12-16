@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- the design is a fixed 1280px page: phones show all of it, scaled down -->
+  <meta name="viewport" content="width=1280">
+  <title>StayFinder | Find your perfect stay</title>
+  <meta name="description" content="Browse hotels, resorts, villas and apartments in Egypt and send a booking request.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+<div class="frame">
+
+  <!-- 1. Hero -->
+  <header class="hero">
+    <img class="hero__photo" src="assets/images/landing/hero.jpg" alt="Palm trees and sun beds around a hotel pool at sunset" width="1280" height="785">
+    <div class="hero__shadow"></div>
+
+    <a class="brand hero__brand" href="index.html">StayFinder</a>
+    <nav class="hero__menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="stays.html">Stays</a>
+      <a href="#about">About us</a>
+      <a href="booking-requests.html">Requests</a>
+      <a href="manage-stays.html">Manage</a>
+    </nav>
+    <a class="hero__button" href="booking.html">Book Now</a>
+    <div class="hero__line"></div>
+
+    <h1>Find Your Perfect Stay – Unwind In Comfort, Anywhere</h1>
+    <p class="hero__text">Discover Handpicked Stays That Combine Comfort, Style, And Unforgettable Experiences.</p>
+    <a class="hero__down icon" style="--svg: url(../assets/icons/chevron-down.svg)" href="#about" aria-label="Scroll down"></a>
+  </header>
+
+  <main>
+    <!-- 2. About -->
+    <section class="about" id="about">
+      <div class="years"><b>10</b><span>years<br>of hosting</span></div>
+      <p class="label">About us</p>
+      <h2>Who we are: finding good stays, one trip at a time</h2>
+      <p class="about__text">
+        StayFinder is a simple way to choose where to sleep on your next trip. We collect hotels,
+        resorts, villas, apartments and small guesthouses from all over Egypt, and show each one
+        with honest photos, a clear price per night and a list of what is included. No payment is
+        taken on the website: you pick a place, send a booking request with your dates, and the
+        host gets back to you. From a quiet room on the Nile to a villa by the sea, we help you
+        find it in minutes.
+      </p>
+    </section>
+
+    <!-- 3. Stay cards: filled by js/landing.js from GET /api/stays -->
+    <section class="strip" id="stay-strip" aria-label="Featured stays">
+      <div class="photo-card"></div>
+      <div class="photo-card"></div>
+      <div class="photo-card"></div>
+      <div class="photo-card"></div>
+    </section>
+
+    <!-- 4. Services -->
+    <section class="services">
+      <p class="label">Our services</p>
+      <h2>Experience comfort, convenience, and care</h2>
+
+      <ul class="services__row services__row--1">
+        <li><img src="assets/icons/window.svg" alt=""><h3>Wi-Fi</h3><p>Fast and free internet in the rooms and shared areas of almost every stay on our list.</p></li>
+        <li><img src="assets/icons/window.svg" alt=""><h3>Parking</h3><p>Safe parking next to the building, so a road trip can start and end at the front door.</p></li>
+        <li><img src="assets/icons/window.svg" alt=""><h3>Housekeeping</h3><p>Fresh towels and a tidy room every day in hotels and resorts, and on request in villas.</p></li>
+      </ul>
+      <ul class="services__row services__row--2">
+        <li><img class="is-large" src="assets/icons/laundry.svg" alt=""><h3>Laundry</h3><p>Wash and iron service in hotels, or a washing machine of your own in most apartments.</p></li>
+        <li><img src="assets/icons/concierge.svg" alt=""><h3>Concierge</h3><p>Someone who knows the city and can help with tours, tickets, taxis and dinner tables.</p></li>
+        <li><img src="assets/icons/window.svg" alt=""><h3>Breakfast</h3><p>Warm bread, eggs, fruit and good coffee, served in the room or outside on the terrace.</p></li>
+        <li><img src="assets/icons/window.svg" alt=""><h3>Gym</h3><p>Simple fitness rooms with the basics, open early for guests who like to start the day active.</p></li>
+      </ul>
+      <ul class="services__row services__row--3">
+        <li><img src="assets/icons/spa.svg" alt=""><h3>Spa</h3><p>Massage, steam room and quiet corners to rest after a long day of walking or diving.</p></li>
+        <li><img src="assets/icons/window.svg" alt=""><h3>Shuttle</h3><p>Airport and beach transfers that can be arranged with your host before you arrive.</p></li>
+        <li><img src="assets/icons/window.svg" alt=""><h3>Security</h3><p>Reception or a guard day and night, and a safe in the room for passports and cards.</p></li>
+        <li><img src="assets/icons/window.svg" alt=""><h3>Dining</h3><p>Local dishes and fresh fish in the restaurants of our resorts, with options for children.</p></li>
+      </ul>
+    </section>
+
+    <!-- 5. Why choose us + FAQ -->
+    <section class="why">
+      <img class="why__photo" src="assets/images/landing/why.jpg" alt="Hotel room with a wooden bench and afternoon sun" width="471" height="438">
+      <img class="why__award" src="assets/icons/award.svg" alt="" width="57" height="47">
+      <p class="label">Why choose us</p>
+      <h2>Unmatched quality, trust, and service</h2>
+
+      <div class="faq">
+        <div class="faq__item">
+          <button type="button" aria-expanded="false">What amenities are included?<i class="icon"></i></button>
+          <p>Every stay has its own list of amenities on its details page, for example a pool, a kitchen or free Wi-Fi.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" aria-expanded="false">Is breakfast included?<i class="icon"></i></button>
+          <p>It depends on the stay. When breakfast is part of the price, you will see it in the amenities list.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" aria-expanded="false">Are pets allowed?<i class="icon"></i></button>
+          <p>Some apartments welcome pets. Look for "Pets allowed", or ask in the message box of your booking request.</p>
+        </div>
+        <div class="faq__item is-open">
+          <button type="button" aria-expanded="true">How can I book?<i class="icon"></i></button>
+          <p>Booking is easy through our website. Simply choose a stay, pick your dates and the number of guests, and send the request form.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Reviews: filled by js/landing.js from GET /api/reviews -->
+    <section class="reviews">
+      <p class="label">Testimonials</p>
+      <h2>What our guests say</h2>
+      <div class="reviews__arrows">
+        <button id="previous" class="icon" style="--svg: url(../assets/icons/arrow-left.svg)" type="button" aria-label="Previous reviews"></button>
+        <button id="next" class="icon" style="--svg: url(../assets/icons/arrow-right.svg)" type="button" aria-label="Next reviews"></button>
+      </div>
+
+      <article class="review is-empty">
+        <img class="review__photo" src="assets/images/no-photo.svg" alt="" width="74" height="74">
+        <h3 class="review__name"></h3>
+        <p class="review__role">Local Guide <b class="review__count"></b></p>
+        <p class="review__rating"><span class="review__stars"></span><span class="review__date"></span></p>
+        <p class="review__text"></p>
+        <span class="review__badge"><img src="assets/icons/google.svg" alt="" width="22" height="22"></span>
+      </article>
+      <article class="review is-empty">
+        <img class="review__photo" src="assets/images/no-photo.svg" alt="" width="74" height="74">
+        <h3 class="review__name"></h3>
+        <p class="review__role">Local Guide <b class="review__count"></b></p>
+        <p class="review__rating"><span class="review__stars"></span><span class="review__date"></span></p>
+        <p class="review__text"></p>
+        <span class="review__badge"><img src="assets/icons/google.svg" alt="" width="22" height="22"></span>
+      </article>
+
+      <div class="dots">
+        <button type="button" aria-label="Reviews page 1"></button>
+        <button type="button" aria-label="Reviews page 2"></button>
+        <button type="button" aria-label="Reviews page 3" class="is-active"></button>
+        <button type="button" aria-label="Reviews page 4"></button>
+      </div>
+    </section>
+
+    <!-- 7. Service areas -->
+    <section class="areas" id="areas">
+      <p class="label">Service areas</p>
+      <h2>Explore stays from the Nile to the Red Sea</h2>
+      <p class="areas__text">
+        Our stays are spread all over Egypt, from the centre of Cairo to the beaches of Sinai.
+        Choose a city for museums and food, or a quiet lagoon for swimming and sleep. Every place has its own page.
+      </p>
+      <div class="areas__line"></div>
+      <img class="areas__photo areas__photo--right" src="assets/images/landing/area-right.jpg" alt="" width="663" height="467">
+      <img class="areas__photo areas__photo--main" src="assets/images/landing/area-main.jpg" alt="Villa with lit windows beside a pool in the evening" width="663" height="467">
+      <p class="areas__name">El Gouna</p>
+      <img class="areas__photo areas__photo--left" src="assets/images/landing/area-left.jpg" alt="" width="451" height="317">
+      <span class="areas__mark"></span>
+      <a class="areas__hint" href="stays.html">Find<br>Your Location</a>
+    </section>
+
+    <!-- 8. Call to action -->
+    <section class="cta">
+      <div class="cta__box">
+        <p>Discover your ideal getaway effortlessly—browse our curated stays and enjoy exceptional comfort and convenience.</p>
+        <a href="stays.html">Browse all stays and send a booking request</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="footer">
+    <a class="brand" href="index.html">StayFinder</a>
+    <ul class="footer__list" style="--x: 302px">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="stays.html">Stays</a></li>
+      <li><a href="#about">About Us</a></li>
+    </ul>
+    <ul class="footer__list" style="--x: 465px">
+      <li><a href="booking.html">Book a Stay</a></li>
+      <li><a href="#areas">Locations</a></li>
+      <li><a href="manage-stays.html">Manage Stays</a></li>
+    </ul>
+    <h2 class="footer__title">Contact Info</h2>
+    <ul class="footer__contact">
+      <li><img src="assets/icons/phone.svg" alt="" width="16" height="16">02 5550 0142</li>
+      <li><img src="assets/icons/location.svg" alt="" width="12" height="12">Alexandria, Egypt</li>
+    </ul>
+    <ul class="footer__list" style="--x: 987px">
+      <li><a href="mailto:hello@stayfinder.example">hello@stayfinder.example</a></li>
+      <li><a href="mailto:hosts@stayfinder.example">hosts@stayfinder.example</a></li>
+      <li><a href="mailto:help@stayfinder.example">help@stayfinder.example</a></li>
+    </ul>
+    <div class="footer__bar">
+      <p>© 2026 StayFinder. All Rights Reserved.</p>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt="" width="16" height="16"></a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" width="20" height="20"></a>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt="" width="20" height="20"></a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- not part of the Figma frame, so it floats above the page -->
+<button class="theme-button theme-button--floating" type="button" aria-label="Switch between light and dark theme"></button>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

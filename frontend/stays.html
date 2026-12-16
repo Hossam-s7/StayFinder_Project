@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All stays | StayFinder</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="index.html">StayFinder</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="site-nav" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="stays.html" aria-current="page">Stays</a>
+      <a href="booking.html">Book a stay</a>
+      <a href="booking-requests.html">Requests</a>
+      <a href="manage-stays.html">Manage</a>
+    </nav>
+    <button class="theme-button" type="button" aria-label="Switch between light and dark theme"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="kicker">Stays</p>
+    <h1>Where would you like to sleep?</h1>
+    <p>Filter by place, type and price. Open a stay to see its details and send a request.</p>
+  </div>
+
+  <div class="browse">
+    <form class="filters panel" id="filters">
+      <div class="field">
+        <label for="search">Search</label>
+        <input type="search" id="search" name="search" placeholder="Name or place">
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <!-- the places are added by js/stays.js from the API -->
+        <select id="location" name="location"><option value="">Anywhere</option></select>
+      </div>
+      <div class="field">
+        <label for="category">Type of stay</label>
+        <select id="category" name="category"><option value="">All types</option><option>Hotel</option><option>Resort</option><option>Villa</option><option>Apartment</option><option>Guesthouse</option></select>
+      </div>
+      <div class="field">
+        <label for="maxPrice">Highest price per night (EGP)</label>
+        <input type="number" id="maxPrice" name="maxPrice" min="1" step="50" placeholder="No limit">
+      </div>
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option value="rating">Best rated</option>
+          <option value="price-low">Lowest price</option>
+          <option value="price-high">Highest price</option>
+        </select>
+      </div>
+      <button class="button button--quiet" type="reset">Clear filters</button>
+    </form>
+
+    <section aria-label="Results">
+      <p class="result-count" id="count" role="status"></p>
+      <div id="results"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="site-logo">StayFinder</span>
+    <p>A booking here is only a request. No payment is taken on this website.</p>
+    <p>© 2026 StayFinder. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/stays.js"></script>
+</body>
+</html>

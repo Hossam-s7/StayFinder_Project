@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage stays | StayFinder</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="index.html">StayFinder</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="site-nav" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="stays.html">Stays</a>
+      <a href="booking.html">Book a stay</a>
+      <a href="booking-requests.html">Requests</a>
+      <a href="manage-stays.html" aria-current="page">Manage</a>
+    </nav>
+    <button class="theme-button" type="button" aria-label="Switch between light and dark theme"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head page-head--row">
+    <div>
+      <p class="kicker">Manage</p>
+      <h1>Manage stays</h1>
+      <p>Add a stay, change its details, or remove it. Changes appear on the website right away.</p>
+    </div>
+    <button class="button" type="button" id="add-button">Add a stay</button>
+  </div>
+
+  <!-- filled by js/manage-stays.js from GET /api/stays -->
+  <div id="stays-list"></div>
+
+  <!-- one form for both jobs: "Add a stay" and "Edit" -->
+  <dialog id="stay-dialog" aria-labelledby="dialog-title">
+    <form class="form-grid" id="stay-form" novalidate>
+      <h2 class="field--wide" id="dialog-title">Add a stay</h2>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" maxlength="60">
+        <span class="field__error" data-for="name" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input id="location" name="location" maxlength="60" placeholder="e.g. Aswan">
+        <span class="field__error" data-for="location" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="category">Type</label>
+        <select id="category" name="category"><option value="">Choose</option><option>Hotel</option><option>Resort</option><option>Villa</option><option>Apartment</option><option>Guesthouse</option></select>
+        <span class="field__error" data-for="category" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="pricePerNight">Price per night (EGP)</label>
+        <input type="number" id="pricePerNight" name="pricePerNight" min="1" max="100000">
+        <span class="field__error" data-for="pricePerNight" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="rating">Rating</label>
+        <input type="number" id="rating" name="rating" min="0" max="5" step="0.1">
+        <small>0 to 5. Leave 0 if it is not rated yet</small>
+        <span class="field__error" data-for="rating" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="imageUrl">Photo link (optional)</label>
+        <input id="imageUrl" name="imageUrl" placeholder="https://…">
+        <small>Empty = “No photo” picture</small>
+        <span class="field__error" data-for="imageUrl" role="alert"></span>
+      </div>
+      <div class="field field--wide">
+        <label for="amenities">Amenities</label>
+        <input id="amenities" name="amenities" placeholder="Free Wi-Fi, Pool, Breakfast">
+        <small>Put a comma between them</small>
+        <span class="field__error" data-for="amenities" role="alert"></span>
+      </div>
+      <div class="field field--wide">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" maxlength="800"></textarea>
+        <span class="field__error" data-for="description" role="alert"></span>
+      </div>
+      <label class="check field--wide"><input type="checkbox" name="featured"> Show this stay on the home page</label>
+      <p class="form-error field--wide" id="form-error" role="alert" hidden></p>
+      <div class="dialog-buttons field--wide">
+        <button class="button button--quiet" type="button" data-close>Cancel</button>
+        <button class="button" type="submit" id="save-button">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete this stay?</h2>
+    <p id="delete-text"></p>
+    <div class="dialog-buttons">
+      <button class="button button--quiet" type="button" data-close>Keep it</button>
+      <button class="button button--danger" type="button" id="confirm-delete">Delete</button>
+    </div>
+  </dialog>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="site-logo">StayFinder</span>
+    <p>A booking here is only a request. No payment is taken on this website.</p>
+    <p>© 2026 StayFinder. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/manage-stays.js"></script>
+</body>
+</html>

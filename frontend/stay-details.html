@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stay details | StayFinder</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="index.html">StayFinder</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="site-nav" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="stays.html" aria-current="page">Stays</a>
+      <a href="booking.html">Book a stay</a>
+      <a href="booking-requests.html">Requests</a>
+      <a href="manage-stays.html">Manage</a>
+    </nav>
+    <button class="theme-button" type="button" aria-label="Switch between light and dark theme"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back-link" href="stays.html">← All stays</a>
+  <!-- filled by js/stay-details.js from GET /api/stays/:id -->
+  <div id="details"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="site-logo">StayFinder</span>
+    <p>A booking here is only a request. No payment is taken on this website.</p>
+    <p>© 2026 StayFinder. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/stay-details.js"></script>
+</body>
+</html>

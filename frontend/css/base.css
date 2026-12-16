@@ -1,0 +1,103 @@
+/* Shared by every page: fonts, colours of both themes, reset, theme button. */
+
+/* ----- Fonts (saved in assets/fonts, so no internet is needed) ----- */
+@font-face { font-family: "DM Serif Display"; src: url("../assets/fonts/dm-serif-display.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("../assets/fonts/eb-garamond.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard TT"; src: url("../assets/fonts/old-standard-tt.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playfair Display SC"; src: url("../assets/fonts/playfair-display-sc.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Raleway"; src: url("../assets/fonts/raleway.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* ----- Colours -----
+   The theme button only changes <html data-theme="...">.
+   Every colour below follows it, so no other file needs two versions. */
+:root {
+  color-scheme: light;
+
+  --orange: #ffa600;
+  --navy: #23262d;
+
+  --bg: #f7f7f7;
+  --ink: #1d1d1d;          /* main text */
+  --ink-soft: #5f6269;     /* secondary text (inner pages) */
+  --panel: #ffffff;        /* cards, header, forms */
+  --panel-2: #efeeeb;      /* table head, chips */
+  --line: #dfddd8;
+  --link: #8a5a00;         /* orange is too light for small text on white */
+  --good: #17743f;
+  --bad: #b93232;
+
+  /* only used by the landing page (from the Figma light frame) */
+  --faq-row: rgba(120, 120, 120, 0.09);
+  --review-card: rgba(29, 29, 29, 0.03);
+  --dot-idle: rgba(29, 29, 29, 0.21);
+  --cta-box: rgba(29, 29, 29, 0.1);
+  --solid: #1d1d1d;        /* dark button, arrows, badge */
+  --on-solid: #ffffff;
+  --place-name: #9e9d9d;
+  --place-hint: rgba(29, 29, 29, 0.56);
+  --faq-answer: #1d1d1d;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #23262d;
+  --ink: #ffffff;
+  --ink-soft: #b3b7c0;
+  --panel: #2d3139;
+  --panel-2: #373b45;
+  --line: #444955;
+  --link: #ffb733;
+  --good: #6fd39b;
+  --bad: #ff8f8f;
+
+  --faq-row: rgba(255, 255, 255, 0.09);
+  --review-card: rgba(255, 255, 255, 0.24);
+  --dot-idle: rgba(255, 255, 255, 0.21);
+  --cta-box: rgba(255, 255, 255, 0.1);
+  --solid: #ffffff;
+  --on-solid: #000000;
+  --place-name: #ffffff;
+  --place-hint: rgba(255, 255, 255, 0.56);
+  --faq-answer: #b6b6b6;
+}
+
+/* ----- Reset ----- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Manrope", sans-serif; background: var(--bg); color: var(--ink); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* An SVG file used as a stencil: the icon takes the text colour,
+   so the same file works in both themes. Use: style="--svg: url(...)" */
+.icon {
+  display: inline-block;
+  background: currentColor;
+  -webkit-mask: var(--svg) center / contain no-repeat;
+  mask: var(--svg) center / contain no-repeat;
+}
+
+/* ----- Theme button ----- */
+.theme-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+.theme-button::before { content: "\263E"; font-size: 20px; line-height: 1; }          /* moon */
+[data-theme="dark"] .theme-button::before { content: "\2600"; }                        /* sun */
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

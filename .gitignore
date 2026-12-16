@@ -1,0 +1,12 @@
+# installed packages (npm install brings them back)
+node_modules/
+
+# private settings
+.env
+
+# logs and system / editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

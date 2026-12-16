@@ -1,0 +1,150 @@
+/* The landing page, rebuilt from the Figma file "Premium Stays Website Template".
+
+   The Figma frame is 1280 x 4888 px. It is cut here into 9 sections with a fixed
+   height (785 + 430 + 485 + 750 + 541 + 489 + 920 + 212 + 276 = 4888).
+   Inside a section, "left" and "top" are the x and y read in Figma,
+   counted from the corner of that section. */
+
+.frame { position: relative; width: 1280px; height: 4888px; margin: 0 auto; overflow: hidden; background: var(--bg); }
+.frame section, .hero, .footer { position: relative; }
+
+/* blocks that are placed by x and y */
+.label, .frame h1, .frame h2, .years, .about__text, .services__row, .faq, .review, .dots,
+.why__photo, .why__award, .reviews__arrows, .cta__box,
+.hero__photo, .hero__shadow, .hero__brand, .hero__menu, .hero__button, .hero__line, .hero__text, .hero__down,
+[class^="areas__"], .footer > * { position: absolute; }
+
+/* text styles repeated in many sections */
+.label { font: 17px/31.37px "Raleway"; letter-spacing: 3px; color: var(--orange); text-transform: capitalize; white-space: nowrap; }
+.frame h1, .frame h2 { font-family: "DM Serif Display"; font-weight: 400; text-transform: capitalize; }
+.brand { font: 34px/53px "Playfair Display SC"; letter-spacing: -0.5px; }
+
+/* ---------- 1. Hero (785) ---------- */
+.hero { height: 785px; color: #fff; }
+.hero__photo { inset: 0; object-fit: cover; filter: brightness(0.42); } /* = the black 58% layer in Figma */
+.hero__shadow { left: 59px; top: 289px; width: 878px; height: 236px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.34) 25%, transparent); }
+.hero__brand { left: 59px; top: 45px; }
+.hero__menu { left: 295px; top: 58px; display: flex; gap: 52px; font: 22px/25.41px "EB Garamond"; letter-spacing: -0.44px; }
+.hero__menu a:hover { color: var(--orange); }
+.hero__button { right: 59px; top: 54px; padding: 8px 16px; background: #fff; color: var(--navy); font-weight: 600; font-size: 15px; line-height: 25.41px; letter-spacing: -0.44px; }
+.hero__button:hover { background: var(--orange); }
+.hero__line { left: 59px; top: 134px; width: 1162px; height: 1px; background: rgba(255, 255, 255, 0.14); }
+.hero h1 { top: 335px; width: 100%; text-align: center; font-size: 42px; line-height: 30px; letter-spacing: 1px; }
+.hero__text { top: 398px; width: 100%; text-align: center; font-weight: 500; font-size: 21px; line-height: 38.45px; letter-spacing: 1px; opacity: 0.92; }
+.hero__down { left: 629px; top: 728px; width: 23px; height: 23px; }
+
+/* ---------- 2. About (430) ---------- */
+.about { height: 430px; }
+.years { left: 83px; top: 141px; width: 194px; height: 106px; border: 4px solid #ffc964; }
+/* the frame is open in the middle: two blocks in the page colour cover the border */
+.years::before, .years::after { content: ""; position: absolute; left: 56px; width: 75px; height: 8px; background: var(--bg); }
+.years::before { top: -6px; }
+.years::after { bottom: -6px; }
+.years b { position: absolute; left: 20px; top: 20px; font: 700 43.91px/51px "Raleway"; font-feature-settings: "lnum"; }
+.years span { position: absolute; left: 82px; top: 33px; font: 16.6px/17.8px "Old Standard TT"; letter-spacing: -0.31px; white-space: nowrap; }
+.about .label { left: 333px; top: 124px; }
+.about h2 { left: 333px; top: 169px; width: 290px; font-size: 28px; line-height: 42px; letter-spacing: -0.55px; }
+.about__text { left: 677px; top: 100px; width: 519px; font-size: 16px; line-height: 31.37px; }
+
+/* ---------- 3. Stay cards (485) ---------- */
+.strip { height: 485px; padding: 48px 75px 0; display: grid; grid-template-columns: repeat(4, 254px); gap: 38px; align-items: start; }
+.photo-card { position: relative; display: grid; place-items: center; width: 254px; height: 373px; overflow: hidden; background: var(--navy); color: #fff; }
+.photo-card img { position: absolute; inset: 0; width: 254px; height: 373px; object-fit: cover; filter: brightness(0.8); transition: transform 0.4s, filter 0.4s; }
+.photo-card:nth-child(3) img { filter: brightness(0.62); } /* Figma darkens these two more */
+.photo-card:nth-child(4) img { filter: brightness(0.65); }
+.photo-card:hover img { transform: scale(1.05); filter: brightness(0.5); }
+.photo-card span { position: relative; padding: 0 16px; text-align: center; font: 20px/31.37px "DM Serif Display"; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55); }
+.strip__note { grid-column: 1 / -1; align-self: center; text-align: center; }
+
+/* ---------- 4. Services (750) ---------- */
+.services { height: 750px; }
+.services .label { left: 80px; top: 56px; font-size: 14.92px; line-height: 27.53px; letter-spacing: 2.63px; }
+.services h2 { left: 80px; top: 102px; width: 265px; font-size: 22.81px; line-height: 36.85px; letter-spacing: -0.48px; }
+.services__row { left: 70px; display: flex; gap: 9px; }
+.services__row--1 { left: 357px; top: 48px; gap: 6px; }
+.services__row--2 { top: 275px; }
+.services__row--3 { top: 521px; }
+.services li { width: 278px; display: grid; justify-items: center; gap: 7px; text-align: center; }
+.services li img { width: 34px; height: 34px; }
+.services li img.is-large { width: 36px; height: 36px; }
+.services h3 { font: 16px/31.37px "DM Serif Display"; }
+.services li p { width: 231px; font-size: 10px; line-height: 19px; }
+
+/* ---------- 5. Why choose us (541) ---------- */
+.why { height: 541px; }
+.why__photo { left: 70px; top: 41px; width: 471px; height: 438px; object-fit: cover; }
+.why__award { left: 460px; top: 69px; }
+.why .label { left: 590px; top: 41px; }
+.why h2 { left: 590px; top: 90px; font-size: 28px; line-height: 31.37px; }
+.faq { left: 588px; top: 146px; width: 622px; display: grid; gap: 20px; }
+.faq__item { padding: 10px 11px; background: var(--faq-row); }
+.faq__item button { display: flex; justify-content: space-between; align-items: center; width: 591px; height: 32px; padding: 0 13px; text-align: left; font-weight: 500; font-size: 15px; }
+.faq__item .icon { width: 23px; height: 23px; --svg: url("../assets/icons/chevron-down.svg"); }
+.faq__item p { display: none; width: 558px; margin: 9px 0 12px 13px; font-size: 13px; line-height: 22px; color: var(--faq-answer); }
+.faq__item.is-open p { display: block; }
+.faq__item.is-open .icon { --svg: url("../assets/icons/chevron-right.svg"); }
+
+/* ---------- 6. Reviews (489) ---------- */
+.reviews { height: 489px; }
+.reviews .label { left: 80px; top: 50px; }
+.reviews h2 { left: 80px; top: 99px; font-size: 26px; line-height: 31.37px; }
+.reviews__arrows { left: 1115px; top: 89px; display: flex; gap: 15px; }
+.reviews__arrows button { width: 35px; height: 35px; }
+.review { top: 155px; width: 542px; height: 229px; padding: 28px 39px 0 119px; background: var(--review-card); }
+.review:nth-of-type(1) { left: 80px; }
+.review:nth-of-type(2) { left: 658px; }
+.review.is-empty { visibility: hidden; }
+.review::before { content: ""; position: absolute; inset: 0; background: url("../assets/images/landing/card-texture.jpg") center / cover; opacity: 0.08; pointer-events: none; }
+.review__photo { position: absolute; left: 19px; top: 28px; width: 74px; height: 74px; border: 2px solid var(--solid); border-radius: 50%; object-fit: cover; }
+.review__name { font-weight: 700; font-size: 24.83px; line-height: 27.83px; }
+.review__role { margin-top: 7.42px; font: 13.92px/27.83px "Raleway"; font-feature-settings: "lnum"; }
+.review__role b { margin-left: 4px; font-size: 14.84px; }
+.review__rating { display: flex; align-items: center; gap: 12px; height: 15px; margin-top: 7.42px; font-size: 11.13px; }
+.review__stars { display: flex; }
+.review__text { margin-top: 24px; font: 14.41px/30px "Raleway"; font-feature-settings: "lnum"; }
+.review:nth-of-type(2) .review__text { font: 500 14.41px/30px "Manrope"; } /* the second card uses Manrope in Figma */
+.review__badge { position: absolute; left: 479px; top: 20px; display: grid; place-items: center; width: 43px; height: 43px; border-radius: 50%; background: var(--solid); }
+.dots { left: 590px; top: 426px; display: flex; gap: 10px; }
+.dots button { width: 11px; height: 11px; border-radius: 6px; background: var(--dot-idle); transition: width 0.3s; }
+.dots button.is-active { width: 37px; background: var(--solid); }
+
+/* ---------- 7. Service areas (920) ---------- */
+.areas { height: 920px; }
+.areas .label { left: 80px; top: 28px; }
+.areas h2 { left: 80px; top: 77px; font-size: 26px; line-height: 31.37px; }
+.areas__text { left: 80px; top: 129px; width: 1120px; font: 16px/27px "Raleway"; font-feature-settings: "lnum"; }
+.areas__line { left: 67px; top: 681px; width: 1133px; height: 1px; background: var(--ink); }
+.areas__photo { object-fit: cover; max-width: none; }
+.areas__photo--main { left: 398px; top: 302px; width: 663px; height: 467px; }
+.areas__photo--right { left: 1173px; top: 365px; width: 663px; height: 467px; filter: brightness(0.8); } /* half outside the frame */
+.areas__photo--left { left: -344px; top: 530px; width: 451px; height: 317px; filter: brightness(0.8); }
+.areas__name { left: 247px; top: 409px; font: 48px/67px "DM Serif Display"; color: var(--place-name); }
+.areas__mark { left: 304px; top: 677px; width: 29px; height: 7px; background: var(--ink); }
+.areas__hint { left: 126px; top: 749px; font: 26px/31.37px "DM Serif Display"; color: var(--place-hint); }
+.areas__hint:hover { color: var(--orange); }
+
+/* ---------- 8. Call to action (212) ---------- */
+.cta { height: 212px; }
+.cta__box { left: 112px; top: 46px; width: 1056px; height: 166px; border-radius: 10px 10px 0 0; background: var(--cta-box); }
+.cta__box p { position: absolute; left: 56px; top: 50px; width: 520px; font-weight: 600; font-size: 16px; line-height: 33px; }
+.cta__box a { position: absolute; right: 42px; top: 62px; padding: 8px 16px; background: var(--solid); color: var(--on-solid); font-weight: 600; font-size: 15px; line-height: 25.41px; }
+.cta__box a:hover { background: var(--orange); color: #1d1d1d; }
+
+/* ---------- 9. Footer (276): the same colours in both themes ---------- */
+.footer { height: 276px; background: #fff; color: #393c42; font-size: 16px; line-height: 22px; }
+.footer a:hover { color: #8a5a00; }
+.footer .brand { left: 70px; top: 68px; }
+.footer__list { left: var(--x); top: 38px; display: grid; gap: 24px; }
+.footer__list li { position: relative; padding-left: 19px; white-space: nowrap; }
+.footer__list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; background: currentColor; }
+.frame .footer__title { left: 673px; top: 38px; font: 700 16px/22px "Manrope"; }
+.footer__contact { left: 670px; top: 84px; display: grid; gap: 24px; }
+.footer__contact li { display: flex; align-items: center; gap: 7px; }
+.footer__contact img { width: 16px; height: 16px; object-fit: contain; }
+.footer__contact li:last-child img { padding: 2px; }
+.footer__bar { left: 0; top: 189px; width: 1280px; height: 87px; padding: 0 59px 0 70px; display: flex; align-items: center; gap: 7px; background: var(--navy); }
+.footer__bar p { margin-right: auto; font-size: 20px; color: #cfcfcf; }
+.footer__bar a { display: grid; place-items: center; width: 41px; height: 41px; border-radius: 50%; background: #fff; }
+
+/* ---------- theme button, outside the design ---------- */
+.theme-button--floating { position: fixed; left: 18px; bottom: 18px; z-index: 10; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }

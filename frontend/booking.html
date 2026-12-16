@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking request | StayFinder</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="index.html">StayFinder</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="site-nav" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="stays.html">Stays</a>
+      <a href="booking.html" aria-current="page">Book a stay</a>
+      <a href="booking-requests.html">Requests</a>
+      <a href="manage-stays.html">Manage</a>
+    </nav>
+    <button class="theme-button" type="button" aria-label="Switch between light and dark theme"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="kicker">Booking request</p>
+    <h1>Tell us about your trip</h1>
+    <p>Send your dates and the host will reply by email. You don't pay anything now.</p>
+  </div>
+
+  <div class="booking" id="booking-area">
+    <form class="panel form-grid" id="booking-form" novalidate>
+      <div class="field field--wide">
+        <label for="stayId">Stay</label>
+        <select id="stayId" name="stayId"><option value="">Loading stays…</option></select>
+        <span class="field__error" data-for="stayId" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="guestName">Your name</label>
+        <input id="guestName" name="guestName" autocomplete="name" maxlength="60">
+        <span class="field__error" data-for="guestName" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com">
+        <span class="field__error" data-for="email" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="checkIn">Check-in</label>
+        <input type="date" id="checkIn" name="checkIn">
+        <span class="field__error" data-for="checkIn" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="checkOut">Check-out</label>
+        <input type="date" id="checkOut" name="checkOut">
+        <span class="field__error" data-for="checkOut" role="alert"></span>
+      </div>
+      <div class="field">
+        <label for="guests">Guests</label>
+        <input type="number" id="guests" name="guests" min="1" max="10" value="2">
+        <small>From 1 to 10</small>
+        <span class="field__error" data-for="guests" role="alert"></span>
+      </div>
+      <div class="field field--wide">
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" rows="4" maxlength="500" placeholder="Arrival time, children, pets…"></textarea>
+        <span class="field__error" data-for="message" role="alert"></span>
+      </div>
+      <p class="form-error field--wide" id="form-error" role="alert" hidden></p>
+      <button class="button field--wide" type="submit">Send booking request</button>
+    </form>
+
+    <aside class="panel summary" id="summary" aria-live="polite"></aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="site-logo">StayFinder</span>
+    <p>A booking here is only a request. No payment is taken on this website.</p>
+    <p>© 2026 StayFinder. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
