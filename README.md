@@ -6,15 +6,22 @@ StayFinder is a website for finding a place to stay in Egypt. Visitors browse ho
 
 ## Team members
 
+### Front-End group (3 members)
+
 | # | Full name | Student ID | Main contribution |
 |---|---|---|---|
-| 1 | Ahmed Elsayed Mohamed Morsy | 2406247507 | Landing page from the Figma design, light and dark themes, stay cards and reviews from the API (`index.html`, `landing.css`, `base.css`, `landing.js`, `theme.js`) |
-| 2 | AbdelRahman Mostafa Rashad | 2406249898 | Stays listing with search and filters, and the stay details page (`stays.html`, `stays.js`, `stay-details.html`, `stay-details.js`) |
-| 3 | Ahmed Mohamed Farouk Allam Mahmoud | 2406242254 | Manage page: add, edit and delete stays (`manage-stays.html`, `manage-stays.js`) |
-| 4 | Hossam Samir Abdelati | 2406243365 | Booking form with validation, and the booking requests page (`booking.html`, `booking.js`, `booking-requests.html`, `booking-requests.js`) |
-| 5 | Ahmed Mohamed Farouk Mohamed | 2406243147 | Database: connection, Mongoose models and their rules, starting data and seed (`config/db.js`, `models/`, `data.js`, `seed.js`) |
-| 6 | AbdelRahman Ahmed Mahmoud Hassouna Ali | 2406243354 | Express server: all API routes, filters and error handling (`server.js`) |
-| 7 | Ahmed Nabil Morsy Mahmoud | 2406246516 | Front-end / back-end integration, shared helpers and layout, testing and documentation (`api.js`, `ui.js`, `app.css`, `README.md`) |
+| 1 | Ahmed Nabil Morsy Mahmoud | 2406246516 | Landing page from the Figma design, light and dark themes, stay cards and reviews from the API (`index.html`, `landing.css`, `base.css`, `landing.js`, `theme.js`) |
+| 2 | Ahmed Mohamed Farouk Allam Mahmoud | 2406242254 | Stays listing with search and filters, and the Manage page: add, edit and delete stays (`stays.html`, `stays.js`, `manage-stays.html`, `manage-stays.js`) |
+| 3 | AbdelRahman Ahmed Mahmoud Hassouna Ali | 2406243354 | Stay details page, booking form with validation, booking requests page, shared helpers and layout (`stay-details.html`, `stay-details.js`, `booking.html`, `booking.js`, `booking-requests.html`, `booking-requests.js`, `api.js`, `ui.js`, `app.css`) |
+
+### Back-End group (4 members)
+
+| # | Full name | Student ID | Main contribution |
+|---|---|---|---|
+| 4 | Hossam Samir Abdelati | 2406243365 | Project setup and running (`package.json`, `.env.example`, `.gitignore`), starting data and seed (`data.js`, `seed.js`), and the README (`README.md`) |
+| 5 | Ahmed Mohamed Farouk Mohamed | 2406243147 | Database: connection and Mongoose models with their rules (`config/db.js`, `models/`) |
+| 6 | AbdelRahman Mostafa Rashad | 2406249898 | Stays API: all stays routes, filters and the id check (`server.js`, stays routes) |
+| 7 | Ahmed Elsayed Mohamed Morsy | 2406247507 | Booking requests and reviews routes, error handling and middleware, and API testing (`server.js`, booking and reviews routes, error handler) |
 
 ## Tech stack
 
